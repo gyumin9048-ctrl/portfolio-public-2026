@@ -1717,12 +1717,12 @@ function initEvents(){
  const button=event?.currentTarget;const label=button?.innerHTML;
  try{
   if(button){button.disabled=true;button.textContent='PDF 준비 중…';}
-  const parts=await Promise.all(Array.from({length:9},(_,i)=>fetch(new URL('pdf-parts/intro-part-'+String(i).padStart(2,'0')+'.txt',location.href)).then(r=>{if(!r.ok)throw Error('PDF 파일을 불러올 수 없습니다.');return r.text()})));
-  const bytes=parts.map(part=>Uint8Array.from(atob(part.trim()),char=>char.charCodeAt(0)));
-  const url=URL.createObjectURL(new Blob(bytes,{type:'application/pdf'}));
-  const link=document.createElement('a');link.href=url;link.download='SeoMinGyu_Portfolio_Statement.pdf';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  const link=document.createElement('a');
+  link.href='https://gyumin9048-ctrl.github.io/portfolio-public/portfolio-and-statement.pdf';
+  link.download='SeoMinGyu_Portfolio_Statement.pdf';
+  document.body.appendChild(link);link.click();link.remove();
  }catch(error){alert('PDF 다운로드에 실패했습니다. 잠시 후 다시 시도해 주세요.');console.error(error)}
- finally{if(button){button.innerHTML=label;button.disabled=false}}
+ finally{if(button){button.disabled=false;button.innerHTML=label;}}
 }
 ['#print-resume','#print-resume-bottom'].forEach(s=>$(s)?.addEventListener('click',savePortfolioPDF));
 
